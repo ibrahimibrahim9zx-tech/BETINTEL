@@ -164,3 +164,9 @@ def coupon_candidates(min_odds: float = 1.2, max_odds: float = 2.5, budget: int 
     result = build_coupon_candidates([dict(r) for r in rows], min_odds, max_odds, max(1000,min(budget,200000)))
     return {"configuration": COUPON_CONFIG, "coupons": result,
             "warning": "Joint success probability is an independence approximation, not a validated joint model."}
+    @app.get("/")
+def dashboard():
+    frontend_file = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
+    if not frontend_file.exists():
+        raise HTTPException(404, "Dashboard file not found")
+    return FileResponse(frontend_file)
